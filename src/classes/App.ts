@@ -1,7 +1,5 @@
 import type Action from "./actions/Action";
-import ContactAction from "./actions/ContactAction";
-import Error404Action from "./actions/Error404Action";
-import HomeAction from "./actions/HomeAction";
+import { routing, error404Action } from "../routing";
 
 export default class App {
   public run(): void {
@@ -25,12 +23,12 @@ export default class App {
   private determineAction(): Action {
     const path = location.hash.replace("#", "");
 
-    if (path == "/") {
-      return new HomeAction();
-    } else if (path == "/contact") {
-      return new ContactAction();
-    } else {
-      return new Error404Action();
+    for (const route of routing) {
+      if (path.match(route.pattern)) {
+        return route.action;
+      }
     }
+
+    return error404Action;
   }
 }
