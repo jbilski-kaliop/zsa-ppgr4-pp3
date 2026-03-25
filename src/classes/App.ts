@@ -25,10 +25,10 @@ export default class App {
 
     for (const route of routing) {
       if (path.match(route.pattern)) {
-        return route.action;
+        return route.action();
       }
     }
 
-    return error404Action;
+    return error404Action();
   }
 }

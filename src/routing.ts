@@ -5,9 +5,9 @@ import Error404Action from "./classes/actions/Error404Action";
 import HomeAction from "./classes/actions/HomeAction";
 
 export const routing = [
-  { pattern: new RegExp("^/$"), action: new HomeAction() },
-  { pattern: "/contact", action: new ContactAction() },
-  { pattern: new RegExp("^/blog"), action: new BlogAction() },
-] as { pattern: string | RegExp; action: Action }[];
+  { pattern: new RegExp("^/$"), action: () => new HomeAction() },
+  { pattern: "/contact", action: () => new ContactAction() },
+  { pattern: new RegExp("^/blog"), action: () => new BlogAction() },
+] as { pattern: string | RegExp; action: () => Action }[];
 
-export const error404Action: Action = new Error404Action();
+export const error404Action: () => Action = () => new Error404Action();
